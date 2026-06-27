@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGILIX — رحلتك نحو PMP® تبدأ هنا</title>
+  <meta name="description" content="أدوات ذكية لمديري المشاريع المعتمدين. مرشدك الذكي نحو شهادة PMP®" />
+  <meta property="og:title" content="AGILIX — أدوات ذكية لمديري المشاريع" />
+  <meta property="og:description" content="منصة AGILIX تُشخّص جاهزيتك وتُخطط معك خطوة بخطوة نحو شهادة PMP®" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --ag-purple:#6c47ff;
+      --ag-purple-light:#8a6aff;
+      --ag-gold:#f5a623;
+      --ag-teal:#00c9a7;
+      --ag-coral:#ff6b6b;
+      --ag-bg:#0d0820;
+      --ag-card:#1e1552;
+      --ag-card2:#241960;
+      --ag-text:#e8e4ff;
+      --ag-muted:#8b82b8;
+      --ag-border:rgba(108,71,255,0.25);
+      --ag-radius:14px
+    }
+    html,body{
+      background:var(--ag-bg);
+      color:var(--ag-text);
+      font-family:'Segoe UI',Tahoma,system-ui,sans-serif;
+      direction:rtl;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    .screen{display:none;min-height:100vh;flex-direction:column;animation:fadeIn 0.4s ease}
+    .screen.active{display:flex}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:18px 24px;
+      border-bottom:0.5px solid var(--ag-border);
+      background:rgba(13,8,32,0.95);
+      backdrop-filter:blur(12px);
+      position:sticky;top:0;z-index:100;
+    }
+    .nav-logo{font-size:22px;font-weight:800;color:var(--ag-purple-light);letter-spacing:-0.5px}
+    .nav-logo span{color:var(--ag-gold)}
+    .nav-badge{
+      background:rgba(108,71,255,0.18);color:#b09aff;
+      border:0.5px solid rgba(108,71,255,0.35);
+      padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.5px
+    }
+    .nav-back{
+      background:transparent;border:0.5px solid var(--ag-border);color:var(--ag-muted);
+      padding:6px 14px;border-radius:8px;cursor:pointer;font-size:13px;
+      font-family:inherit;transition:all 0.2s;direction:rtl
+    }
+    .nav-back:hover{border-color:var(--ag-purple);color:var(--ag-text)}
+    .scroll-content{flex:1;overflow-y:auto;padding:24px}
+    .scroll-content::-webkit-scrollbar{width:4px}
+    .scroll-content::-webkit-scrollbar-thumb{background:rgba(108,71,255,0.3);border-radius:2px}
+    .btn-primary{
+      background:var(--ag-purple);color:#fff;border:none;
+      padding:13px 28px;border-radius:var(--ag-radius);
+      font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;
+      transition:all 0.2s;display:inline-flex;align-items:center;gap:8px
+    }
+    .btn-primary:hover{background:var(--ag-purple-light);transform:translateY(-1px)}
+    .btn-secondary{
+      background:transparent;color:var(--ag-text);
+      border:0.5px solid var(--ag-border);padding:11px 22px;
+      border-radius:var(--ag-radius);font-size:14px;cursor:pointer;
+      font-family:inherit;transition:all 0.2s
+    }
+    .btn-secondary:hover{border-color:var(--ag-purple);background:rgba(108,71,255,0.08)}
+    .card{
+      background:var(--ag-card);border:0.5px solid var(--ag-border);
+      border-radius:var(--ag-radius);padding:20px
+    }
+    .tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:0.4px}
+    .tag-purple{background:rgba(108,71,255,0.18);color:#b09aff;border:0.5px solid rgba(108,71,255,0.35)}
+    .tag-teal{background:rgba(0,201,167,0.12);color:#4dd9bf;border:0.5px solid rgba(0,201,167,0.3)}
+    .tag-gold{background:rgba(245,166,35,0.12);color:#f5c35a;border:0.5px solid rgba(245,166,35,0.3)}
+    .tag-coral{background:rgba(255,107,107,0.12);color:#ff9b9b;border:0.5px solid rgba(255,107,107,0.3)}
+    .progress-bar{height:4px;background:rgba(108,71,255,0.15);border-radius:2px;overflow:hidden;margin-bottom:24px}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--ag-purple),var(--ag-purple-light));border-radius:2px;transition:width 0.4s ease}
+    .option-card{
+      background:var(--ag-card);border:0.5px solid var(--ag-border);
+      border-radius:var(--ag-radius);padding:15px 18px;cursor:pointer;
+      transition:all 0.22s;display:flex;align-items:center;gap:14px;margin-bottom:10px
+    }
+    .option-card:hover{border-color:var(--ag-purple);background:var(--ag-card2);transform:translateX(-3px)}
+    .option-card.selected{border-color:var(--ag-purple);background:rgba(108,71,255,0.15)}
+    .option-icon{
+      width:38px;height:38px;border-radius:10px;
+      display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0
+    }
+    .agilix-avatar{
+      width:44px;height:44px;border-radius:50%;
+      background:linear-gradient(135deg,var(--ag-purple),var(--ag-purple-light));
+      display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0
+    }
+    .chat-bubble{
+      background:var(--ag-card2);border:0.5px solid var(--ag-border);
+      border-radius:16px 16px 16px 4px;padding:14px 18px;
+      font-size:14px;line-height:1.7;margin-bottom:16px
+    }
+    .result-box{
+      background:linear-gradient(135deg,rgba(108,71,255,0.12),rgba(0,201,167,0.06));
+      border:0.5px solid var(--ag-purple);border-radius:16px;padding:24px;
+      margin:16px 0;text-align:center
+    }
+    .q-option{
+      background:var(--ag-card);border:0.5px solid var(--ag-border);
+      border-radius:12px;padding:14px 16px;cursor:pointer;
+      transition:all 0.2s;margin-bottom:8px;display:flex;align-items:center;gap:12px
+    }
+    .q-option:hover{border-color:var(--ag-purple);background:var(--ag-card2)}
+    .q-option.correct-q{border-color:var(--ag-teal);background:rgba(0,201,167,0.1);pointer-events:none}
+    .q-option.wrong-q{border-color:var(--ag-coral);background:rgba(255,107,107,0.1);pointer-events:none}
+    .q-option.disabled-q{pointer-events:none;opacity:0.6}
+    .q-choice{
+      width:28px;height:28px;border-radius:50%;border:0.5px solid var(--ag-border);
+      display:flex;align-items:center;justify-content:center;font-size:12px;
+      font-weight:700;flex-shrink:0;color:var(--ag-muted)
+    }
+    .domain-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .domain-name{font-size:13px;color:var(--ag-muted);width:140px;flex-shrink:0;text-align:right}
+    .domain-bar-bg{flex:1;height:6px;background:rgba(108,71,255,0.1);border-radius:3px;overflow:hidden}
+    .domain-bar-fill{height:100%;border-radius:3px;transition:width 1s ease}
+    .domain-pct{font-size:12px;color:var(--ag-muted);width:34px;text-align:left;flex-shrink:0}
+    .dash-stat{background:var(--ag-card);border:0.5px solid var(--ag-border);border-radius:12px;padding:16px;text-align:center}
+    .dash-stat-val{font-size:26px;font-weight:700;margin-bottom:4px;line-height:1.2}
+    .dash-stat-label{font-size:11px;color:var(--ag-muted)}
+    .leaderboard-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--ag-border)}
+    .xp-badge{
+      background:rgba(245,166,35,0.12);color:var(--ag-gold);
+      border:0.5px solid rgba(245,166,35,0.28);padding:3px 10px;
+      border-radius:20px;font-size:11px;font-weight:700
+    }
+    .tool-btn{
+      background:var(--ag-card);border:0.5px solid var(--ag-border);
+      border-radius:12px;padding:14px;cursor:pointer;transition:all 0.2s;
+      display:flex;align-items:center;gap:10px;font-family:inherit;text-align:right
+    }
+    .tool-btn:hover{border-color:var(--ag-purple);background:var(--ag-card2)}
+    .hero-section{padding:44px 4px 28px;text-align:center}
+    .hero-title{font-size:36px;font-weight:800;line-height:1.2;margin-bottom:14px;letter-spacing:-1px}
+    .hero-sub{font-size:15px;color:var(--ag-muted);max-width:380px;margin:0 auto 28px;line-height:1.7}
+    .gradient-text{background:linear-gradient(135deg,#b09aff,var(--ag-gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .features-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+    .feature-card{background:var(--ag-card);border:0.5px solid var(--ag-border);border-radius:14px;padding:18px;text-align:center}
+    .feature-icon{font-size:26px;margin-bottom:8px}
+    .feature-title{font-size:13px;font-weight:600;margin-bottom:5px}
+    .feature-desc{font-size:11px;color:var(--ag-muted);line-height:1.6}
+    .stats-row{display:flex;justify-content:center;gap:28px;padding:16px 0 28px}
+    .stat-item{text-align:center}
+    .stat-val{font-size:20px;font-weight:700;margin-bottom:2px}
+    .stat-lbl{font-size:11px;color:var(--ag-muted)}
+    .journey-step{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .step-num{
+      width:28px;height:28px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:12px;font-weight:700;flex-shrink:0
+    }
+    .step-card{
+      flex:1;background:var(--ag-card);border:0.5px solid var(--ag-border);
+      border-radius:10px;padding:10px 14px;
+      display:flex;align-items:center;justify-content:space-between
+    }
+    h1{font-size:24px;font-weight:700;line-height:1.3;margin-bottom:8px}
+    h2{font-size:20px;font-weight:700;margin-bottom:14px}
+    h3{font-size:15px;font-weight:600;margin-bottom:10px}
+    p{font-size:14px;line-height:1.7;color:var(--ag-muted)}
+    input[type=range]{width:100%;accent-color:var(--ag-purple)}
+    @media(max-width:480px){
+      .hero-title{font-size:28px}
+      .scroll-content{padding:18px}
+      .features-grid{gap:8px}
+      .feature-card{padding:14px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 1: LANDING
+═══════════════════════════════════════ -->
+<div class="screen active" id="s-landing">
+  <nav class="nav">
+    <div class="nav-logo">AGILI<span>X</span></div>
+    <span class="nav-badge">PROTOTYPE</span>
+  </nav>
+  <div class="scroll-content">
+    <div class="hero-section">
+      <div class="tag tag-purple" style="margin-bottom:16px">أدوات ذكية لمديري المشاريع</div>
+      <h1 class="hero-title">رحلتك نحو<br><span class="gradient-text">PMP® تبدأ هنا</span></h1>
+      <p class="hero-sub">مرشد ذكي يُشخّص وضعك، ويُخطط معك، ويُتابع تقدمك في كل خطوة نحو الاعتماد.</p>
+      <button class="btn-primary" onclick="go('s-onboarding',true)" style="margin:0 auto;display:flex;font-size:16px;padding:15px 34px">
+        ابدأ رحلتك ←
+      </button>
+      <p style="margin-top:12px;font-size:12px">أقل من دقيقتين للإعداد — مجاناً</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-title">درجة الجاهزية</div>
+        <div class="feature-desc">اختبار 15 سؤالاً يقيّم جاهزيتك في جميع مجالات PMP</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <div class="feature-title">أسلوب التفكير</div>
+        <div class="feature-desc">اكتشف إن كنت تنبؤياً أو رشيقاً أو هجيناً في إدارة مشاريعك</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">التحدي الأسبوعي</div>
+        <div class="feature-desc">5 أسئلة أسبوعياً + لوحة متصدرين عالمية</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <div class="feature-title">مدقق الأهلية</div>
+        <div class="feature-desc">تحقق فوراً من استيفائك لمتطلبات PMI للتقديم</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-val" style="color:var(--ag-purple-light)">+12K</div><div class="stat-lbl">مستخدم</div></div>
+      <div class="stat-item"><div class="stat-val" style="color:var(--ag-teal)">94%</div><div class="stat-lbl">معدل النجاح</div></div>
+      <div class="stat-item"><div class="stat-val" style="color:var(--ag-gold)">4.9★</div><div class="stat-lbl">تقييم المستخدمين</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 2: ONBOARDING
+═══════════════════════════════════════ -->
+<div class="screen" id="s-onboarding">
+  <nav class="nav">
+    <div class="nav-logo">AGILI<span>X</span></div>
+    <button class="nav-back" onclick="go('s-landing')">← رجوع</button>
+  </nav>
+  <div class="scroll-content" id="onboarding-content"></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 3: RECOMMENDATION
+═══════════════════════════════════════ -->
+<div class="screen" id="s-recommendation">
+  <nav class="nav">
+    <div class="nav-logo">AGILI<span>X</span></div>
+    <button class="nav-back" onclick="go('s-onboarding',true)">← رجوع</button>
+  </nav>
+  <div class="scroll-content">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+      <div class="agilix-avatar">🤖</div>
+      <div>
+        <div style="font-size:12px;color:var(--ag-muted)">AGILIX</div>
+        <div style="font-size:15px;font-weight:600">بناءً على إجاباتك...</div>
+      </div>
+    </div>
+    <div class="chat-bubble">أنت في المرحلة الصحيحة تماماً. قبل أن نقيّم جاهزيتك، دعنا نتأكد أولاً أنك مؤهل للتقديم. هذا سيوفر عليك وقتاً ويعطيك صورة أوضح قبل أي خطوة أخرى.</div>
+    <div class="result-box">
+      <div style="font-size:32px;margin-bottom:10px">✅</div>
+      <div style="font-size:18px;font-weight:700;margin-bottom:8px">ابدأ بـ مدقق الأهلية</div>
+      <p style="font-size:13px;margin-bottom:0">تأكد من استيفاء متطلبات PMI قبل أي خطوة أخرى</p>
+    </div>
+    <div style="margin-bottom:18px">
+      <div style="font-size:13px;color:var(--ag-muted);margin-bottom:12px;font-weight:600">خارطة رحلتك المقترحة:</div>
+      <div class="journey-step">
+        <div class="step-num" style="background:rgba(108,71,255,0.2);border:1.5px solid var(--ag-purple);color:var(--ag-purple-light)">1</div>
+        <div class="step-card"><div><div style="font-size:13px;font-weight:600">مدقق الأهلية</div><div style="font-size:11px;color:var(--ag-muted)">3 دقائق</div></div><span class="tag tag-purple">الآن</span></div>
+      </div>
+      <div class="journey-step">
+        <div class="step-num" style="background:rgba(0,201,167,0.08);border:0.5px solid rgba(0,201,167,0.25);color:var(--ag-muted)">2</div>
+        <div class="step-card"><div style="font-size:13px;font-weight:600;color:var(--ag-muted)">درجة الجاهزية</div></div>
+      </div>
+      <div class="journey-step">
+        <div class="step-num" style="background:rgba(245,166,35,0.08);border:0.5px solid rgba(245,166,35,0.2);color:var(--ag-muted)">3</div>
+        <div class="step-card"><div style="font-size:13px;font-weight:600;color:var(--ag-muted)">أسلوب التفكير</div></div>
+      </div>
+      <div class="journey-step">
+        <div class="step-num" style="background:rgba(255,107,107,0.08);border:0.5px solid rgba(255,107,107,0.2);color:var(--ag-muted)">4</div>
+        <div class="step-card"><div style="font-size:13px;font-weight:600;color:var(--ag-muted)">التحدي الأسبوعي</div></div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="go('s-eligibility')" style="width:100%;justify-content:center;margin-bottom:10px">ابدأ مدقق الأهلية ←</button>
+    <button class="btn-secondary" onclick="go('s-dashboard')" style="width:100%;justify-content:center">أو اذهب إلى لوحة التحكم</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 4: ELIGIBILITY CHECKER
+═══════════════════════════════════════ -->
+<div class="screen" id="s-eligibility">
+  <nav class="nav">
+    <div class="nav-logo">AGILI<span>X</span></div>
+    <button class="nav-back" onclick="go('s-recommendation')">← رجوع</button>
+  </nav>
+  <div class="scroll-content">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <span style="font-size:24px">✅</span><h2 style="margin:0">مدقق الأهلية</h2>
+    </div>
+    <p style="margin-bottom:20px">تحقق من استيفائك لمتطلبات PMI الرسمية لاختبار PMP®</p>
+    <div class="card" style="margin-bottom:12px">
+      <h3>المستوى التعليمي</h3>
+      <div class="option-card" id="edu-degree" onclick="selectEdu('degree')">
+        <div class="option-icon" style="background:rgba(108,71,255,0.12)">🎓</div>
+        <div><div style="font-size:14px;font-weight:600">شهادة جامعية (4 سنوات)</div><div style="font-size:12px;color:var(--ag-muted)">بكالوريوس أو ما يعادلها</div></div>
+      </div>
+      <div class="option-card" id="edu-diploma" onclick="selectEdu('diploma')">
+        <div class="option-icon" style="background:rgba(0,201,167,0.12)">📋</div>
+        <div><div style="font-size:14px;font-weight:600">دبلوم أو ثانوية عامة</div><div style="font-size:12px;color:var(--ag-muted)">سنتان أو ثانوية عامة</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <h3 style="margin-bottom:4px">خبرة قيادة المشاريع</h3>
+      <p style="font-size:12px;margin-bottom:14px">المشاريع التي قُدتَ أو أدرتَ فيها فعلياً</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:13px;color:var(--ag-muted)">الأشهر</span>
+        <span style="font-size:22px;font-weight:700;color:var(--ag-purple-light)" id="exp-val">24</span>
+      </div>
+      <input type="range" min="0" max="72" value="24" step="1" id="exp-slider" oninput="updateElig()">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ag-muted);margin-top:4px"><span>0</span><span>36 (مطلوب للبكالوريوس)</span><span>72</span></div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <h3 style="margin-bottom:4px">ساعات التدريب</h3>
+      <p style="font-size:12px;margin-bottom:14px">دورات PMP أو إدارة المشاريع أو Agile</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:13px;color:var(--ag-muted)">الساعات</span>
+        <span style="font-size:22px;font-weight:700;color:var(--ag-teal)" id="train-val">30</span>
+      </div>
+      <input type="range" min="0" max="80" value="30" step="1" id="train-slider" oninput="updateElig()">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ag-muted);margin-top:4px"><span>0</span><span>35 (المطلوب)</span><span>80</span></div>
+    </div>
+    <div class="result-box" id="elig-result" style="min-height:80px">
+      <div style="font-size:13px;color:var(--ag-muted)">حرّك المؤشرات لرؤية نتيجتك الفورية</div>
+    </div>
+    <button class="btn-primary" onclick="go('s-readiness')" style="width:100%;justify-content:center;margin-top:8px">التالي: درجة الجاهزية ←</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 5: READINESS QUIZ
+═══════════════════════════════════════ -->
+<div class="screen" id="s-readiness">
+  <nav class="nav">
+    <div class="nav-logo">AGILI<span>X</span></div>
+    <button class="nav-back" onclick="go('s-eligibility')">← رجوع</button>
+  </nav>
+  <div class="scroll-content">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <span style="font-size:24px">🎯</span><h2 style="margin:0">درجة الجاهزية</h2>
+    </div>
+    <p style="margin-bottom:20px">اختبار تشخيصي يقيّم جاهزيتك في جميع مجالات PMP®</p>
+    <div id="readiness-quiz"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 6: READINESS RESULT
+═══════════════════════════════════════ -->
+<div class="screen" id="s-readiness-result">
+  <nav class="nav">
+    <div class="nav-logo">AGILI<span>X</span></div>
+    <button class="nav-back" onclick="go('s-readiness')">← رجوع</button>
+  </nav>
+  <div class="scroll-content">
+    <h2 style="margin-bottom:4px">نتيجة درجة الجاهزية</h2>
+    <p style="margin-bottom:18px">بناءً على إجاباتك على الأسئلة التشخيصية</p>
+    <div class="result-box" style="margin-bottom:18px">
+      <div style="font-size:13px;color:var(--ag-muted);margin-bottom:4px">درجتك</div>
+      <div style="font-size:52px;font-weight:800;color:var(--ag-purple-light);line-height:1" id="r-score">71</div>
+      <div style="font-size:13px;color:var(--ag-muted)">من 100</div>
+      <div style="margin-top:10px" id="r-level"><span class="tag tag-teal">جاهز بشكل معتدل</span></div>
+    </div>
+    <h3 style="margin-bottom:14px">الأداء بالمجال</h3>
+    <div id="domain-bars"></div>
+    <div class="card" style="margin:16px 0;background:rgba(108,71,255,0.06);border-color:rgba(108,71,255,0.25)">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="agilix-avatar" style="width:34px;height:34px;font-size:15px;flex-shrink:0">🤖</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:6px">توصية AGILIX</div>
+          <div style="font-size:13px;color:var(--ag-muted);line-height:1.7" id="r-recommendation">ركّز على مجال الأداء المالي والجدول الزمني.</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="go('s-thinking')" style="width:100%;justify-content:center;margin-bottom:10px">التالي: اختبار أسلوب التفكير ←</button>
+    <button class="btn-secondary" onclick="go('s-dashboard')" style="width:100%;justify-content:center">الذهاب للوحة التحكم</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 7: THINKING STYLE QUIZ
+═══════════════════════════════════════ -->
+<div class="screen" id="s-thinking">
+  <nav class="nav">
+    <div class="nav-logo">AGILI<span>X</span></div>
+    <button class="nav-back" onclick="go('s-readiness-result')">← رجوع</button>
+  </nav>
+  <div class="scroll-content">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <span style="font-size:24px">🧠</span><h2 style="margin:0">أسلوب التفكير</h2>
+    </div>
+    <p style="margin-bottom:20px">سيناريوهات واقعية تكشف منهجيتك المثلى في إدارة المشاريع</p>
+    <div id="thinking-quiz"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 8: THINKING RESULT
+═══════════════════════════════════════ -->
+<div class="screen" id="s-thinking-result">
+  <nav class="nav">
+    <div class="nav-logo">AGILI<span>X</span></div>
+    <button class="nav-back" onclick="go('s-thinking')">← رجوع</button>
+  </nav>
+  <div class="scroll-content">
+    <h2 style="margin-bottom:4px">أسلوب تفكيرك</h2>
+    <p style="margin-bottom:18px">بناءً على استجاباتك لسيناريوهات إدارة المشاريع</p>
+    <div class="result-box" style="margin-bottom:18px">
+      <div style="font-size:36px;margin-bottom:8px" id="t-icon">🔀</div>
+      <div style="font-size:20px;font-weight:800;margin-bottom:6px" id="t-title">مفكر هجين</div>
+      <div style="font-size:13px;color:var(--ag-muted)" id="t-tagline">تمزج بين التخطيط المسبق والمرونة الرشيقة</div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <h3>توزيع أسلوبك</h3>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--ag-purple-light)" id="t-pred">35%</div>
+          <div style="font-size:11px;color:var(--ag-muted);margin-bottom:6px">تنبؤي</div>
+          <div style="height:5px;background:rgba(108,71,255,0.12);border-radius:3px;overflow:hidden"><div id="t-pred-bar" style="height:100%;background:var(--ag-purple);border-radius:3px;width:35%"></div></div>
+        </div>
+        <div style="flex:1;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--ag-teal)" id="t-agile">45%</div>
+          <div style="font-size:11px;color:var(--ag-muted);margin-bottom:6px">رشيق</div>
+          <div style="height:5px;background:rgba(0,201,167,0.12);border-radius:3px;overflow:hidden"><div id="t-agile-bar" style="height:100%;background:var(--ag-teal);border-radius:3px;width:45%"></div></div>
+        </div>
+        <div style="flex:1;text-align:center">
+          <div style="font-size:18px;font-weight:700;color:var(--ag-gold)" id="t-hybrid">20%</div>
+          <div style="font-size:11px;color:var(--ag-muted);margin-bottom:6px">هجين</div>
+          <div style="height:5px;background:rgba(245,166,35,0.12);border-radius:3px;overflow:hidden"><div id="t-hybrid-bar" style="height:100%;background:var(--ag-gold);border-radius:3px;width:20%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px;background:rgba(108,71,255,0.06);border-color:rgba(108,71,255,0.25)">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="agilix-avatar" style="width:34px;height:34px;font-size:15px;flex-shrink:0">🤖</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:6px">ماذا يعني هذا في اختبار PMP؟</div>
+          <div style="font-size:13px;color:var(--ag-muted);line-height:1.7" id="t-advice">أنت تتمتع بمرونة المنهج الرشيق مع ثبات التخطيط.</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="go('s-weekly')" style="width:100%;justify-content:center;margin-bottom:10px">التالي: التحدي الأسبوعي ←</button>
+    <button class="btn-secondary" onclick="go('s-dashboard')" style="width:100%;justify-content:center">الذهاب للوحة التحكم</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 9: WEEKLY CHALLENGE
+═══════════════════════════════════════ -->
+<div class="screen" id="s-weekly">
+  <nav class="nav">
+    <div class="nav-logo">AGILI<span>X</span></div>
+    <button class="nav-back" onclick="go('s-thinking-result')">← رجوع</button>
+  </nav>
+  <div class="scroll-content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">⚡</span><h2 style="margin:0">التحدي الأسبوعي</h2></div>
+      <div class="xp-badge">🔥 3 أسابيع</div>
+    </div>
+    <p style="margin-bottom:14px">5 أسئلة كل أسبوع — تنافس مع آلاف المحترفين حول العالم</p>
+    <div style="display:flex;gap:8px;margin-bottom:20px">
+      <div style="flex:1;background:var(--ag-card);border:0.5px solid var(--ag-border);border-radius:10px;padding:10px;text-align:center">
+        <div style="font-size:18px;font-weight:700;color:var(--ag-gold)">1,250</div><div style="font-size:10px;color:var(--ag-muted)">نقاط XP</div>
+      </div>
+      <div style="flex:1;background:var(--ag-card);border:0.5px solid var(--ag-border);border-radius:10px;padding:10px;text-align:center">
+        <div style="font-size:18px;font-weight:700;color:var(--ag-purple-light)">#3</div><div style="font-size:10px;color:var(--ag-muted)">ترتيبك عالمياً</div>
+      </div>
+      <div style="flex:1;background:var(--ag-card);border:0.5px solid var(--ag-border);border-radius:10px;padding:10px;text-align:center">
+        <div style="font-size:18px;font-weight:700;color:var(--ag-teal)">3</div><div style="font-size:10px;color:var(--ag-muted)">أسابيع متواصلة</div>
+      </div>
+    </div>
+    <div id="weekly-quiz"></div>
+    <div id="weekly-leaderboard" style="display:none">
+      <h3 style="margin:18px 0 12px">لوحة المتصدرين العالمية</h3>
+      <div class="leaderboard-row"><div style="width:26px;text-align:center;font-size:16px">🥇</div><div style="flex:1"><div style="font-size:13px;font-weight:600">سارة م.</div><div style="font-size:11px;color:var(--ag-muted)">12 أسبوعاً 🔥</div></div><div class="xp-badge">2,450 XP</div></div>
+      <div class="leaderboard-row"><div style="width:26px;text-align:center;font-size:16px">🥈</div><div style="flex:1"><div style="font-size:13px;font-weight:600">خالد ر.</div><div style="font-size:11px;color:var(--ag-muted)">8 أسابيع 🔥</div></div><div class="xp-badge">1,980 XP</div></div>
+      <div class="leaderboard-row" style="background:rgba(108,71,255,0.08);border-radius:8px;border:0.5px solid rgba(108,71,255,0.25);padding:10px 0"><div style="width:26px;text-align:center;font-size:16px">🥉</div><div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--ag-purple-light)">أنت</div><div style="font-size:11px;color:var(--ag-muted)">3 أسابيع 🔥</div></div><div class="xp-badge">1,250 XP</div></div>
+      <div class="leaderboard-row"><div style="width:26px;text-align:center;font-size:13px;color:var(--ag-muted)">4</div><div style="flex:1"><div style="font-size:13px;font-weight:600">فاطمة ك.</div><div style="font-size:11px;color:var(--ag-muted)">5 أسابيع</div></div><div class="xp-badge">1,100 XP</div></div>
+      <div class="leaderboard-row"><div style="width:26px;text-align:center;font-size:13px;color:var(--ag-muted)">5</div><div style="flex:1"><div style="font-size:13px;font-weight:600">أحمد س.</div><div style="font-size:11px;color:var(--ag-muted)">2 أسابيع</div></div><div class="xp-badge">890 XP</div></div>
+      <div style="margin-top:14px;text-align:center">
+        <button class="btn-primary" onclick="go('s-dashboard')" style="margin:0 auto;display:flex">الذهاب للوحة التحكم ←</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCREEN 10: DASHBOARD
+═══════════════════════════════════════ -->
+<div class="screen" id="s-dashboard">
+  <nav class="nav">
+    <div class="nav-logo">AGILI<span>X</span></div>
+    <span class="tag tag-gold">لوحة التحكم</span>
+  </nav>
+  <div class="scroll-content">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+      <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--ag-purple),var(--ag-teal));display:flex;align-items:center;justify-content:center;font-size:18px">👤</div>
+      <div><div style="font-size:16px;font-weight:700">مرحباً، أحمد!</div><div style="font-size:12px;color:var(--ag-muted)">مدير مشاريع · محترف</div></div>
+      <div class="xp-badge" style="margin-right:auto">🏅 محترف</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div class="dash-stat" id="d-readiness"><div class="dash-stat-val" style="color:var(--ag-purple-light)" id="d-r-val">—</div><div class="dash-stat-label">درجة الجاهزية</div></div>
+      <div class="dash-stat" id="d-thinking"><div class="dash-stat-val" style="color:var(--ag-teal)" id="d-t-val">—</div><div class="dash-stat-label">أسلوب التفكير</div></div>
+      <div class="dash-stat" id="d-elig"><div class="dash-stat-val" style="color:var(--ag-gold)" id="d-e-val">—</div><div class="dash-stat-label">حالة الأهلية</div></div>
+      <div class="dash-stat" id="d-weekly"><div class="dash-stat-val" style="color:var(--ag-coral)" id="d-w-val">0🔥</div><div class="dash-stat-label">أسابيع متواصلة</div></div>
+    </div>
+    <div class="card" style="margin-bottom:14px;background:rgba(108,71,255,0.06);border-color:rgba(108,71,255,0.25)">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="agilix-avatar" style="width:34px;height:34px;font-size:15px;flex-shrink:0">🤖</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:6px">خطوتك التالية</div>
+          <div style="font-size:13px;color:var(--ag-muted);line-height:1.7" id="d-next-action">ابدأ بمدقق الأهلية للتحقق من أهليتك للتقديم.</div>
+          <button class="btn-primary" id="d-next-btn" onclick="go('s-eligibility')" style="margin-top:12px;padding:8px 16px;font-size:13px">ابدأ مدقق الأهلية</button>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-bottom:12px">الأدوات</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+      <div class="tool-btn" onclick="go('s-eligibility')"><div style="font-size:20px">✅</div><div><div style="font-size:13px;font-weight:600">مدقق الأهلية</div><div style="font-size:11px;color:var(--ag-muted)" id="tb-elig">غير مكتمل</div></div></div>
+      <div class="tool-btn" onclick="go('s-readiness')"><div style="font-size:20px">🎯</div><div><div style="font-size:13px;font-weight:600">درجة الجاهزية</div><div style="font-size:11px;color:var(--ag-muted)" id="tb-read">غير مكتمل</div></div></div>
+      <div class="tool-btn" onclick="go('s-thinking')"><div style="font-size:20px">🧠</div><div><div style="font-size:13px;font-weight:600">أسلوب التفكير</div><div style="font-size:11px;color:var(--ag-muted)" id="tb-think">غير مكتمل</div></div></div>
+      <div class="tool-btn" onclick="go('s-weekly')"><div style="font-size:20px">⚡</div><div><div style="font-size:13px;font-weight:600">التحدي الأسبوعي</div><div style="font-size:11px;color:var(--ag-muted)" id="tb-weekly">غير مكتمل</div></div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px">الإنجازات</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="text-align:center" id="badge-fire"><div style="font-size:22px">🔥</div><div style="font-size:10px;color:var(--ag-muted)">ملتزم</div></div>
+        <div style="text-align:center" id="badge-target"><div style="font-size:22px">🎯</div><div style="font-size:10px;color:var(--ag-muted)">دقيق</div></div>
+        <div style="text-align:center;opacity:0.3" id="badge-brain"><div style="font-size:22px">🧠</div><div style="font-size:10px;color:var(--ag-muted)">مفكر</div></div>
+        <div style="text-align:center;opacity:0.3"><div style="font-size:22px">⭐</div><div style="font-size:10px;color:var(--ag-muted)">نجم</div></div>
+        <div style="text-align:center;opacity:0.3"><div style="font-size:22px">🏆</div><div style="font-size:10px;color:var(--ag-muted)">بطل</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ STATE ═══
+const ST = {
+  edu: 'degree',
+  eligDone: false,
+  eligOk: false,
+  readinessDone: false,
+  readinessScore: 0,
+  thinkingDone: false,
+  thinkingStyle: '',
+  weeklyDone: false,
+  weeklyStreak: 0,
+  readinessAnswers: {},
+  thinkingScores: { P:0, A:0, H:0 },
+  weeklyAnswers: {}
+};
+
+// ═══ NAVIGATION ═══
+function go(screenId, resetOb) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  window.scrollTo(0, 0);
+  if (screenId === 's-onboarding' && resetOb) { obStep = 0; obAnswers = []; renderOb(); }
+  if (screenId === 's-readiness') renderReadiness();
+  if (screenId === 's-thinking') renderThinking();
+  if (screenId === 's-weekly') renderWeekly();
+  if (screenId === 's-dashboard') updateDashboard();
+  updateElig();
+}
+
+// ═══ ONBOARDING ═══
+const OB_STEPS = [
+  { q: 'هل تخطط للحصول على PMP® لأول مرة؟', opts: [
+    { icon: '🆕', t: 'نعم، أبحث عن نقطة البداية', v: 'first' },
+    { icon: '📚', t: 'بدأت الدراسة وأريد تقييم مستواي', v: 'studying' },
+    { icon: '🔄', t: 'أدرس منذ فترة وأريد تحديات مستمرة', v: 'advanced' }
+  ]},
+  { q: 'هل تحققت من أهليتك للتقديم لـ PMI؟', opts: [
+    { icon: '❓', t: 'لا، لست متأكداً من المتطلبات', v: 'no' },
+    { icon: '✅', t: 'نعم، أعتقد أنني مؤهل', v: 'yes' },
+    { icon: '📋', t: 'أريد التحقق الآن بالتفصيل', v: 'check' }
+  ]},
+  { q: 'كيف تصف أسلوبك في إدارة المشاريع؟', opts: [
+    { icon: '📊', t: 'أفضّل التخطيط المسبق الدقيق', v: 'pred' },
+    { icon: '🔄', t: 'أفضّل المرونة والتكيف', v: 'agile' },
+    { icon: '🔀', t: 'أوازن بين الأسلوبين حسب السياق', v: 'hybrid' }
+  ]},
+  { q: 'متى تخطط لأداء اختبار PMP®؟', opts: [
+    { icon: '⚡', t: 'خلال 3 أشهر القادمة', v: 'soon' },
+    { icon: '📅', t: 'بين 3 إلى 6 أشهر', v: 'medium' },
+    { icon: '🎯', t: 'أكثر من 6 أشهر', v: 'long' }
+  ]}
+];
+let obStep = 0, obAnswers = [];
+
+function renderOb() {
+  const el = document.getElementById('onboarding-content');
+  if (obStep >= OB_STEPS.length) { go('s-recommendation'); return; }
+  const s = OB_STEPS[obStep];
+  const pct = Math.round((obStep / OB_STEPS.length) * 100);
+  el.innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+      <div class="agilix-avatar">🤖</div>
+      <div>
+        <div style="font-size:12px;color:var(--ag-muted)">AGILIX يسألك</div>
+        <div style="font-size:14px;font-weight:600">السؤال ${obStep + 1} من ${OB_STEPS.length}</div>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="chat-bubble" style="font-size:15px;font-weight:500">${s.q}</div>
+    ${s.opts.map((o, i) => `
+      <div class="option-card" onclick="obChoose(${i})" id="ob-opt-${i}">
+        <div class="option-icon" style="background:rgba(108,71,255,0.12)">${o.icon}</div>
+        <div style="font-size:14px;font-weight:500">${o.t}</div>
+      </div>`).join('')}`;
+}
+
+function obChoose(i) {
+  const card = document.getElementById('ob-opt-' + i);
+  if (card) card.classList.add('selected');
+  obAnswers.push(i);
+  obStep++;
+  setTimeout(() => renderOb(), 300);
+}
+
+// ═══ ELIGIBILITY ═══
+function selectEdu(type) {
+  ST.edu = type;
+  document.getElementById('edu-degree').classList.toggle('selected', type === 'degree');
+  document.getElementById('edu-diploma').classList.toggle('selected', type === 'diploma');
+  updateElig();
+}
+
+function updateElig() {
+  const expEl = document.getElementById('exp-slider');
+  const trainEl = document.getElementById('train-slider');
+  const expValEl = document.getElementById('exp-val');
+  const trainValEl = document.getElementById('train-val');
+  const resultEl = document.getElementById('elig-result');
+  if (!expEl || !trainEl) return;
+  const exp = parseInt(expEl.value);
+  const train = parseInt(trainEl.value);
+  ST.expMonths = exp;
+  ST.trainHours = train;
+  if (expValEl) expValEl.textContent = exp;
+  if (trainValEl) trainValEl.textContent = train;
+  const required = ST.edu === 'degree' ? 36 : 60;
+  const expOk = exp >= required;
+  const trainOk = train >= 35;
+  ST.eligDone = true;
+  ST.eligOk = expOk && trainOk;
+  if (!resultEl) return;
+  if (expOk && trainOk) {
+    resultEl.innerHTML = `
+      <div style="font-size:28px;margin-bottom:8px">🎉</div>
+      <div style="font-size:17px;font-weight:700;color:var(--ag-teal);margin-bottom:8px">أنت مؤهل للتقديم!</div>
+      <div style="font-size:13px;color:var(--ag-muted);margin-bottom:14px">تستوفي جميع متطلبات PMI لاختبار PMP®</div>
+      <div style="display:flex;gap:8px;justify-content:center">
+        <div style="background:rgba(0,201,167,0.1);border:0.5px solid rgba(0,201,167,0.25);border-radius:10px;padding:10px 16px;text-align:center">
+          <div style="font-size:17px;font-weight:700;color:var(--ag-teal)">${exp}/${required}</div>
+          <div style="font-size:11px;color:var(--ag-muted)">شهر خبرة</div>
+        </div>
+        <div style="background:rgba(0,201,167,0.1);border:0.5px solid rgba(0,201,167,0.25);border-radius:10px;padding:10px 16px;text-align:center">
+          <div style="font-size:17px;font-weight:700;color:var(--ag-teal)">${train}/35</div>
+          <div style="font-size:11px;color:var(--ag-muted)">ساعة تدريب</div>
+        </div>
+      </div>`;
+  } else {
+    const missingExp = expOk ? 0 : required - exp;
+    const missingTrain = trainOk ? 0 : 35 - train;
+    resultEl.innerHTML = `
+      <div style="font-size:24px;margin-bottom:8px">⏳</div>
+      <div style="font-size:15px;font-weight:700;color:var(--ag-gold);margin-bottom:10px">لم تكتمل المتطلبات بعد</div>
+      ${!expOk ? `<div style="font-size:13px;color:var(--ag-muted);margin-bottom:6px">تحتاج <strong style="color:var(--ag-text)">${missingExp} شهراً إضافياً</strong> من الخبرة</div>` : ''}
+      ${!trainOk ? `<div style="font-size:13px;color:var(--ag-muted)">تحتاج <strong style="color:var(--ag-text)">${missingTrain} ساعة إضافية</strong> من التدريب</div>` : ''}`;
+  }
+}
+
+// ═══ READINESS QUIZ ═══
+const R_QUESTIONS = [
+  { q: 'أنت تدير مشروعاً وطُلب منك تغيير في النطاق. ما أول خطوة؟', opts: ['تقييم التأثير على الجدول والتكلفة', 'تطبيق التغيير فوراً إرضاءً للعميل', 'رفض التغيير لأن النطاق مُغلق', 'إحالة الأمر لراعي المشروع'], correct: 0, domain: 'مجال الحوكمة' },
+  { q: 'في Agile، التحسين المستمر يتم في أي حدث؟', opts: ['Sprint Review', 'Sprint Retrospective', 'Daily Standup', 'Sprint Planning'], correct: 1, domain: 'مجال التمكين' },
+  { q: 'ما الفرق بين المخاطر (Risks) والقضايا (Issues)؟', opts: ['لا فرق بينهما', 'المخاطر مستقبلية، القضايا حاضرة', 'القضايا أقل خطورة دائماً', 'المخاطر تُدار من راعي المشروع فقط'], correct: 1, domain: 'مجال المخاطر' },
+  { q: 'مؤشر أداء التكلفة CPI = 0.85 يعني أن المشروع:', opts: ['في حدود الميزانية', 'يُنفق أكثر مما هو مخطط', 'يُنفق أقل من المخطط', 'متأخر جدولياً'], correct: 1, domain: 'مجال المالية' },
+  { q: 'أي نهج يُناسب مشاريع ذات متطلبات متغيرة باستمرار؟', opts: ['Waterfall التقليدي', 'Agile/Adaptive', 'Big Design Up Front', 'Critical Path Method'], correct: 1, domain: 'دورة حياة المشروع' }
+];
+
+let rqIdx = 0;
+
+function renderReadiness() {
+  rqIdx = 0;
+  ST.readinessAnswers = {};
+  renderRQ();
+}
+
+function renderRQ() {
+  const el = document.getElementById('readiness-quiz');
+  if (rqIdx >= R_QUESTIONS.length) { calcReadiness(); go('s-readiness-result'); return; }
+  const q = R_QUESTIONS[rqIdx];
+  const pct = Math.round((rqIdx / R_QUESTIONS.length) * 100);
+  el.innerHTML = `
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <span class="tag tag-purple">${q.domain}</span>
+      <span style="font-size:12px;color:var(--ag-muted)">${rqIdx + 1} / ${R_QUESTIONS.length}</span>
+    </div>
+    <div class="card" style="margin-bottom:14px;font-size:15px;font-weight:500;line-height:1.6">${q.q}</div>
+    ${q.opts.map((o, i) => `
+      <div class="q-option" id="rq-${i}" onclick="answerRQ(${i})">
+        <div class="q-choice">${String.fromCharCode(65 + i)}</div>
+        <div style="font-size:13px">${o}</div>
+      </div>`).join('')}`;
+}
+
+function answerRQ(i) {
+  const q = R_QUESTIONS[rqIdx];
+  ST.readinessAnswers[rqIdx] = (i === q.correct);
+  document.querySelectorAll('[id^="rq-"]').forEach(el => el.classList.add('disabled-q'));
+  document.getElementById('rq-' + i).classList.add(i === q.correct ? 'correct-q' : 'wrong-q');
+  if (i !== q.correct) document.getElementById('rq-' + q.correct).classList.add('correct-q');
+  setTimeout(() => { rqIdx++; renderRQ(); }, 1000);
+}
+
+function calcReadiness() {
+  const correct = Object.values(ST.readinessAnswers).filter(Boolean).length;
+  const base = Math.round((correct / R_QUESTIONS.length) * 100);
+  ST.readinessScore = Math.min(50 + Math.round(base * 0.6), 100);
+  ST.readinessDone = true;
+  const sc = ST.readinessScore;
+  const domains = [
+    { name: 'مجال الحوكمة', pct: Math.min(sc + 10, 98), color: '#6c47ff' },
+    { name: 'مجال المالية', pct: Math.max(sc - 16, 30), color: '#ff6b6b' },
+    { name: 'مجال المخاطر', pct: Math.min(sc + 6, 96), color: '#00c9a7' },
+    { name: 'مجال التمكين', pct: sc, color: '#f5a623' },
+    { name: 'دورة حياة المشروع', pct: Math.max(sc - 6, 35), color: '#8a6aff' }
+  ];
+  document.getElementById('r-score').textContent = sc;
+  const lvl = sc >= 80 ? 'جاهز' : sc >= 60 ? 'جاهز بشكل معتدل' : 'تحتاج مزيداً من التحضير';
+  const lvlClass = sc >= 80 ? 'tag-teal' : sc >= 60 ? 'tag-gold' : 'tag-coral';
+  document.getElementById('r-level').innerHTML = `<span class="tag ${lvlClass}">${lvl}</span>`;
+  const weak = domains.filter(d => d.pct < 60).map(d => d.name).join(' و');
+  document.getElementById('r-recommendation').textContent = weak
+    ? `ركّز على ${weak}. راجع الفصل الثاني من PMBOK® Guide الإصدار الثامن للتفاصيل.`
+    : 'أداء ممتاز في جميع المجالات! واصل التحدي الأسبوعي للحفاظ على مستواك.';
+  const bars = document.getElementById('domain-bars');
+  bars.innerHTML = domains.map(d => `
+    <div class="domain-row">
+      <div class="domain-name">${d.name}</div>
+      <div class="domain-bar-bg"><div class="domain-bar-fill" style="width:${d.pct}%;background:${d.color}"></div></div>
+      <div class="domain-pct">${d.pct}%</div>
+    </div>`).join('');
+}
+
+// ═══ THINKING STYLE ═══
+const T_QUESTIONS = [
+  { q: 'عميلك أضاف متطلباً جديداً في منتصف المشروع. ماذا تفعل؟', opts: [
+    { t: 'أُقيّم التأثير رسمياً وأُحدّث خطة المشروع', v: 'P' },
+    { t: 'أُناقشه في السبرينت القادم كعنصر في الـ Backlog', v: 'A' },
+    { t: 'أُحدد حجمه: إن صغير نُدمجه، إن كبير نُرجئه', v: 'H' },
+    { t: 'أرفضه لأن نطاق العمل اعتُمد رسمياً', v: 'P' }
+  ]},
+  { q: 'كيف تبدأ مشروعاً جديداً؟', opts: [
+    { t: 'أضع خطة مفصّلة لجميع مراحل المشروع من البداية', v: 'P' },
+    { t: 'أبدأ بسبرينت تجريبي وأعدّل حسب النتائج', v: 'A' },
+    { t: 'أخطط المراحل الكبرى وأترك التفاصيل للتنفيذ', v: 'H' },
+    { t: 'أُشكّل الفريق وأنطلق مباشرة', v: 'A' }
+  ]},
+  { q: 'فريقك يواجه عقبة غير متوقعة. كيف تتعامل معها؟', opts: [
+    { t: 'أُعيد تقييم الخطة الكاملة وأُحدّث المخاطر', v: 'P' },
+    { t: 'أعقد جلسة طوارئ وأتكيف فوراً', v: 'A' },
+    { t: 'أُقيّم الأثر وأختار الحل الأنسب للسياق', v: 'H' },
+    { t: 'أُصعّد الأمر لراعي المشروع', v: 'P' }
+  ]}
+];
+
+let tqIdx = 0;
+
+function renderThinking() {
+  tqIdx = 0;
+  ST.thinkingScores = { P: 0, A: 0, H: 0 };
+  renderTQ();
+}
+
+function renderTQ() {
+  const el = document.getElementById('thinking-quiz');
+  if (tqIdx >= T_QUESTIONS.length) { calcThinking(); go('s-thinking-result'); return; }
+  const q = T_QUESTIONS[tqIdx];
+  const pct = Math.round((tqIdx / T_QUESTIONS.length) * 100);
+  el.innerHTML = `
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div style="font-size:12px;color:var(--ag-muted);margin-bottom:10px">السيناريو ${tqIdx + 1} من ${T_QUESTIONS.length}</div>
+    <div class="card" style="margin-bottom:14px;font-size:14px;line-height:1.7">${q.q}</div>
+    ${q.opts.map((o, i) => `
+      <div class="q-option" onclick="answerTQ('${o.v}')">
+        <div class="q-choice">${String.fromCharCode(65 + i)}</div>
+        <div style="font-size:13px">${o.t}</div>
+      </div>`).join('')}`;
+}
+
+function answerTQ(v) {
+  ST.thinkingScores[v] = (ST.thinkingScores[v] || 0) + 1;
+  tqIdx++;
+  setTimeout(() => renderTQ(), 200);
+}
+
+function calcThinking() {
+  const s = ST.thinkingScores;
+  const total = s.P + s.A + s.H || 1;
+  const pPct = Math.round(s.P / total * 100);
+  const aPct = Math.round(s.A / total * 100);
+  const hPct = Math.round(s.H / total * 100);
+  let icon = '🔀', title = 'مفكر هجين', tagline = 'تمزج بين التخطيط المسبق والمرونة الرشيقة',
+    advice = 'تتمتع بمرونة الأسلوب الرشيق مع ثبات التخطيط. هذا يُميّزك في أسئلة السيناريوهات الهجينة في PMP.';
+  if (s.P > s.A && s.P > s.H) { icon = '📊'; title = 'مفكر تنبؤي'; tagline = 'تؤمن بالتخطيط المسبق والوضوح منذ البداية'; advice = 'قوتك في التنظيم والتخطيط. في اختبار PMP اهتم بأسئلة المنهج الرشيق التي تشكّل نصف الاختبار.'; }
+  if (s.A > s.P && s.A > s.H) { icon = '🔄'; title = 'مفكر رشيق'; tagline = 'المرونة والتكيف في صميم أسلوبك'; advice = 'تتمتع بعقلية رشيقة قوية. ركّز في الاختبار على فهم متى يُفضَّل المنهج التنبؤي أيضاً.'; }
+  ST.thinkingStyle = title;
+  ST.thinkingDone = true;
+  document.getElementById('t-icon').textContent = icon;
+  document.getElementById('t-title').textContent = title;
+  document.getElementById('t-tagline').textContent = tagline;
+  document.getElementById('t-advice').textContent = advice;
+  document.getElementById('t-pred').textContent = pPct + '%';
+  document.getElementById('t-agile').textContent = aPct + '%';
+  document.getElementById('t-hybrid').textContent = hPct + '%';
+  document.getElementById('t-pred-bar').style.width = pPct + '%';
+  document.getElementById('t-agile-bar').style.width = aPct + '%';
+  document.getElementById('t-hybrid-bar').style.width = hPct + '%';
+}
+
+// ═══ WEEKLY CHALLENGE ═══
+const W_QUESTIONS = [
+  { q: 'في نهاية كل سبرينت، يُراجع الفريق ما تم إنجازه مع أصحاب المصلحة في:', opts: ['Sprint Review', 'Sprint Retrospective', 'Sprint Planning', 'Daily Scrum'], correct: 0 },
+  { q: 'مؤشر أداء الجدول SPI > 1 يعني أن المشروع:', opts: ['متأخر عن الجدول', 'متقدم على الجدول', 'ضمن الميزانية', 'اكتمل'], correct: 1 },
+  { q: 'سجل المخاطر (Risk Register) هو وثيقة تُستخدم لـ:', opts: ['توثيق المخاطر وخطط الاستجابة', 'تتبع ميزانية المشروع', 'إدارة التواصل مع الفريق', 'تحديد نطاق المشروع'], correct: 0 }
+];
+
+let wqIdx = 0;
+
+function renderWeekly() {
+  if (ST.weeklyDone) {
+    document.getElementById('weekly-leaderboard').style.display = 'block';
+    return;
+  }
+  wqIdx = 0;
+  ST.weeklyAnswers = {};
+  renderWQ();
+}
+
+function renderWQ() {
+  const el = document.getElementById('weekly-quiz');
+  if (wqIdx >= W_QUESTIONS.length) {
+    const correct = Object.values(ST.weeklyAnswers).filter(Boolean).length;
+    ST.weeklyDone = true;
+    ST.weeklyStreak = 3;
+    el.innerHTML = `
+      <div class="result-box" style="margin-bottom:16px">
+        <div style="font-size:36px;margin-bottom:8px">🏆</div>
+        <div style="font-size:20px;font-weight:800;margin-bottom:6px">${correct} / ${W_QUESTIONS.length} صحيح!</div>
+        <div style="font-size:13px;color:var(--ag-muted);margin-bottom:10px">+${correct * 20 + 50} نقطة XP مكتسبة</div>
+        <div class="xp-badge" style="margin:0 auto;display:inline-block">🔥 استمر 3 أسابيع متواصلة</div>
+      </div>`;
+    document.getElementById('weekly-leaderboard').style.display = 'block';
+    return;
+  }
+  const q = W_QUESTIONS[wqIdx];
+  const pct = Math.round((wqIdx / W_QUESTIONS.length) * 100);
+  el.innerHTML = `
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div style="font-size:12px;color:var(--ag-muted);margin-bottom:10px">السؤال ${wqIdx + 1} من ${W_QUESTIONS.length}</div>
+    <div class="card" style="margin-bottom:14px;font-size:14px;line-height:1.7">${q.q}</div>
+    ${q.opts.map((o, i) => `
+      <div class="q-option" id="wq-${i}" onclick="answerWQ(${i})">
+        <div class="q-choice">${String.fromCharCode(65 + i)}</div>
+        <div style="font-size:13px">${o}</div>
+      </div>`).join('')}`;
+}
+
+function answerWQ(i) {
+  const q = W_QUESTIONS[wqIdx];
+  ST.weeklyAnswers[wqIdx] = (i === q.correct);
+  document.querySelectorAll('[id^="wq-"]').forEach(el => el.classList.add('disabled-q'));
+  document.getElementById('wq-' + i).classList.add(i === q.correct ? 'correct-q' : 'wrong-q');
+  if (i !== q.correct) document.getElementById('wq-' + q.correct).classList.add('correct-q');
+  setTimeout(() => { wqIdx++; renderWQ(); }, 1000);
+}
+
+// ═══ DASHBOARD ═══
+function updateDashboard() {
+  document.getElementById('d-r-val').textContent = ST.readinessDone ? ST.readinessScore : '—';
+  document.getElementById('d-t-val').textContent = ST.thinkingDone ? (ST.thinkingStyle.includes('تنبؤي') ? '📊' : ST.thinkingStyle.includes('رشيق') ? '🔄' : '🔀') : '—';
+  document.getElementById('d-e-val').textContent = ST.eligDone ? (ST.eligOk ? '✅ مؤهل' : '⏳ جارٍ') : '—';
+  document.getElementById('d-w-val').textContent = ST.weeklyDone ? `${ST.weeklyStreak}🔥` : '0🔥';
+  document.getElementById('tb-elig').textContent = ST.eligDone ? (ST.eligOk ? 'مؤهل ✅' : 'غير مؤهل بعد') : 'غير مكتمل';
+  document.getElementById('tb-read').textContent = ST.readinessDone ? `${ST.readinessScore}/100` : 'غير مكتمل';
+  document.getElementById('tb-think').textContent = ST.thinkingDone ? ST.thinkingStyle : 'غير مكتمل';
+  document.getElementById('tb-weekly').textContent = ST.weeklyDone ? `${ST.weeklyStreak} أسابيع 🔥` : 'غير مكتمل';
+  if (!ST.eligDone) {
+    document.getElementById('d-next-action').textContent = 'ابدأ بمدقق الأهلية للتحقق من استيفائك لمتطلبات PMI.';
+    document.getElementById('d-next-btn').textContent = 'ابدأ مدقق الأهلية';
+    document.getElementById('d-next-btn').onclick = () => go('s-eligibility');
+  } else if (!ST.readinessDone) {
+    document.getElementById('d-next-action').textContent = 'الآن دعنا نقيّم جاهزيتك لاختبار PMP® بالتفصيل.';
+    document.getElementById('d-next-btn').textContent = 'ابدأ درجة الجاهزية';
+    document.getElementById('d-next-btn').onclick = () => go('s-readiness');
+  } else if (!ST.thinkingDone) {
+    document.getElementById('d-next-action').textContent = `درجتك ${ST.readinessScore}/100 — اكتشف الآن أسلوب تفكيرك لتفهم نقاط قوتك.`;
+    document.getElementById('d-next-btn').textContent = 'ابدأ اختبار أسلوب التفكير';
+    document.getElementById('d-next-btn').onclick = () => go('s-thinking');
+  } else if (!ST.weeklyDone) {
+    document.getElementById('d-next-action').textContent = 'جهّز نفسك للتحدي الأسبوعي وتنافس مع آلاف المحترفين!';
+    document.getElementById('d-next-btn').textContent = 'ابدأ التحدي الأسبوعي';
+    document.getElementById('d-next-btn').onclick = () => go('s-weekly');
+  } else {
+    document.getElementById('d-next-action').textContent = `أداء ممتاز! درجتك ${ST.readinessScore}/100 وأسلوبك ${ST.thinkingStyle}. تحدي الأسبوع القادم يفتح قريباً.`;
+    document.getElementById('d-next-btn').textContent = 'إعادة الجاهزية';
+    document.getElementById('d-next-btn').onclick = () => go('s-readiness');
+    document.getElementById('badge-brain').style.opacity = '1';
+  }
+}
+
+// ═══ INIT ═══
+selectEdu('degree');
+</script>
+</body>
+</html>
